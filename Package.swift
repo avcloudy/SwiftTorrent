@@ -12,11 +12,17 @@ let package = Package(
             targets: ["swift-torrent"]
         ),
     ],
+    dependencies: [
+        .package(url: "https://github.com/avcloudy/Bencode.git", from: "1.0.0")
+    ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "swift-torrent"
+            name: "swift-torrent",
+            dependencies: [
+                .product(name: "Bencode", package: "Bencode")
+            ],
         ),
         .testTarget(
             name: "swift-torrentTests",
