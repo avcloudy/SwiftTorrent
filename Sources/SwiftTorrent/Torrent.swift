@@ -44,7 +44,7 @@ public struct SingleFileTorrent: Torrent {
         self.infoHash = infoDictHash
         
         guard case let .string(nameData)? = infoDict["name"],
-              let nameString = String(data: announceData, encoding: .utf8) else {
+              let nameString = String(data: nameData, encoding: .utf8) else {
             throw MetadataError.invalidFormat("Missing or invalid name string.")
         }
         
@@ -56,13 +56,13 @@ public struct SingleFileTorrent: Torrent {
         
         self.length = lengthInt
         
-        guard case let .int(pieceLengthInt) = bencode?["piece length"] else {
+        guard case let .int(pieceLengthInt) = infoDict["piece length"] else {
             throw MetadataError.invalidFormat("Missing or invalid piece length number.")
         }
         
         self.pieceLength = pieceLengthInt
         
-        guard case let .string(piecesData) = bencode?["pieces"] else {
+        guard case let .string(piecesData) = infoDict["pieces"] else {
             throw MetadataError.invalidFormat("Missing or invalid pieces data.")
         }
         
